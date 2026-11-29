@@ -12,7 +12,7 @@ L'essai a duré 115~minutes, avec un relevé toutes les 5~minutes. À 0~min, la 
   \centering
   \caption{Chronologie de l'essai (relevés)}
   \label{tab:evenements}
-  \begin{tabular}{cl}
+  \begin{tabular}{cp{9cm}}
     \hline
     Temps (min) & Événement \\
     \hline
@@ -22,7 +22,7 @@ L'essai a duré 115~minutes, avec un relevé toutes les 5~minutes. À 0~min, la 
     75 & Grand radiateur ouvert \\
     95 & Petit radiateur de nouveau fermé \\
     110 & Grand radiateur de nouveau fermé \\
-    115 & Dernier relevé \\
+    115 & Dernier relevé (arrêt spontané de la cogénération juste après) \\
     \hline
   \end{tabular}
 \end{table}
@@ -32,7 +32,7 @@ Les deux radiateurs ont donc été ouverts simultanément entre 75 et 90~min. Da
 \subsection{Températures du circuit hydraulique}
 \label{subsec:res-temperatures}
 
-\paragraph{Ballon et cuve.} La figure~\ref{fig:temp-ballon} montre l'évolution des températures de l'eau dans le ballon. À l'entrée du ballon, la température passe de 20,5 à 56,8\,°C en 115~min~; à la sortie, de 18,6 à 48,9\,°C. La montée est lente pendant les 25~premières minutes (de 29,5 à 31,6\,°C à l'entrée entre 5 et 25~min), puis s'accélère à partir de 30~min. L'écart entre l'entrée et la sortie du ballon est compris entre 7,9 et 11,1\,K (moyenne de 9,6\,K) pendant l'essai. La température de la cuve passe de 15,7 à 49,4\,°C. La température en sortie de cuve n'a été relevée qu'à partir de 30~min~: elle passe de 28 à 50\,°C, avec un maximum de 52\,°C. La limite de 60\,°C, à laquelle la cogénération s'arrête (section~\ref{subsec:utilisation}), n'a pas été atteinte.
+\paragraph{Ballon et cuve.} La figure~\ref{fig:temp-ballon} montre l'évolution des températures de l'eau dans le ballon. À l'entrée du ballon, la température passe de 20,5 à 56,8\,°C en 115~min~; à la sortie, de 18,6 à 48,9\,°C. La montée est lente pendant les 25~premières minutes (de 29,5 à 31,6\,°C à l'entrée entre 5 et 25~min), puis s'accélère à partir de 30~min. L'écart entre l'entrée et la sortie du ballon est compris entre 7,9 et 11,1\,K (moyenne de 9,6\,K) pendant l'essai. La température de la cuve passe de 15,7 à 49,4\,°C. La température en sortie de cuve n'a été relevée qu'à partir de 30~min~: elle passe de 28 à 50\,°C, avec un maximum de 52\,°C. La limite de 60\,°C, à laquelle la cogénération s'arrête (section~\ref{subsec:utilisation}), n'est pas lue par les sondes. Elle a toutefois certainement été atteinte dans la cuve juste après le dernier relevé, puisque la cogénération s'est alors arrêtée d'elle-même~: les sondes à pince, qui mesurent la température de la paroi, sous-estiment celle de l'eau, et la température de l'eau dans la cuve n'est pas uniforme.
 
 \begin{figure}[htbp]
   \centering
@@ -44,7 +44,7 @@ Les deux radiateurs ont donc été ouverts simultanément entre 75 et 90~min. Da
 \paragraph{Radiateurs.} Les températures des radiateurs sont représentées à la figure~\ref{fig:temp-radiateurs}. Tant qu'ils sont fermés, elles restent à environ 20\,°C, soit la température ambiante au début de l'essai.
 \begin{itemize}
   \item \emph{Grand radiateur}~: à l'ouverture (75~min), l'eau arrive à 45,6\,°C à l'entrée alors que la sortie n'est qu'à 27,3\,°C (écart de 18,3\,K), le radiateur étant encore froid. L'écart entre l'entrée et la sortie diminue ensuite de 4,8\,K (80~min) à 2,2\,K (100~min). L'entrée atteint 53,2\,°C à 105~min, puis les températures diminuent après la fermeture (42,9\,°C à l'entrée et 40,9\,°C à la sortie à 115~min).
-  \item \emph{Petit radiateur}~: à l'ouverture (65~min), l'entrée est à 39,4\,°C et la sortie à 36,8\,°C (écart de 2,6\,K). Les deux températures montent ensuite ensemble jusqu'à environ 49\,°C à 90~min, avec des valeurs d'entrée et de sortie très proches, la sortie étant même légèrement supérieure à l'entrée (de 0,4 à 1,2\,K d'écart). Après la fermeture, elles redescendent jusqu'à 31,0\,°C à l'entrée et 31,5\,°C à la sortie à 115~min.
+  \item \emph{Petit radiateur}~: à l'ouverture (65~min), l'entrée est à 39,4\,°C et la sortie à 36,8\,°C (écart de 2,6\,K). Les deux températures montent ensuite ensemble jusqu'à environ 49\,°C à 90~min, avec des valeurs d'entrée et de sortie très proches, la sortie étant même légèrement supérieure à l'entrée (de 0,4 à 1,2\,K d'écart), ce qui est inattendu pour un radiateur qui cède de la chaleur (section~\ref{sec:hydraulique}). Après la fermeture, elles redescendent jusqu'à 31,0\,°C à l'entrée et 31,5\,°C à la sortie à 115~min.
 \end{itemize}
 
 \begin{figure}[htbp]
@@ -78,17 +78,19 @@ Les mesures de l'analyseur Testo~320 sont reprises à la figure~\ref{fig:fumees}
 
 Les puissances sont déduites des relevés de compteurs et du système d'acquisition (section~\ref{sec:appareils}). Pour un pas de 5~minutes, avec $\Delta V$ la variation d'index du compteur de gaz (en m\textsuperscript{3}) et $\Delta E$ celle du compteur d'électricité (en kWh)~:
 \begin{align}
-  P_{\mathrm{gaz}} &= 12\,\Delta V \cdot \frac{\rho \cdot \mathrm{PCI}}{3600} \\
+  P_{\mathrm{gaz}} &= 12\,\Delta V \cdot \mathrm{PCI} \\
   P_{\mathrm{el}} &= 12\,\Delta E \\
   P_{\mathrm{th}} &= \frac{\text{Heat power}}{3{,}6}
 \end{align}
-avec $P_{\mathrm{gaz}}$, $P_{\mathrm{el}}$ et $P_{\mathrm{th}}$ en kW, et \emph{Heat power} la puissance thermique récupérée fournie par l'acquisition, en MJ/h. Pour le gaz naturel, nous avons pris une masse volumique $\rho$ de 0,7\,kg/m\textsuperscript{3} et un pouvoir calorifique inférieur PCI de 50\,MJ/kg (soit 35\,MJ/m\textsuperscript{3}, ou environ 9,7\,kWh/m\textsuperscript{3}).
+avec $P_{\mathrm{gaz}}$, $P_{\mathrm{el}}$ et $P_{\mathrm{th}}$ en kW. Le facteur 12 vient du pas de 5~minutes (12~pas par heure), qui transforme une énergie par pas en une puissance moyenne. \emph{Heat power} est la puissance thermique récupérée, calculée par la cogénération à partir de ses mesures internes et restituée par le système d'acquisition, en MJ/h (section~\ref{subsec:acquisition}) : nous la convertissons seulement en kW en la divisant par 3,6 (1\,kWh $=$ 3,6\,MJ).
 
-Sur les 115~minutes de l'essai, la cogénération a consommé 4,442\,m\textsuperscript{3} de gaz (environ 43,2\,kWh), produit 10,59\,kWh d'électricité et récupéré environ 17,7\,kWh de chaleur. L'évolution des puissances est représentée à la figure~\ref{fig:puissances}~:
+Pour le gaz naturel, nous avons pris un pouvoir calorifique inférieur PCI de 10,6\,kWh/Nm\textsuperscript{3} (soit environ 38,2\,MJ/Nm\textsuperscript{3}), valeur utilisée pour cette même installation dans le travail de fin d'études~\cite{emonts}, qui en déduit une consommation de près de 2\,m\textsuperscript{3}/h à la puissance nominale de 20,8\,kW. Le manuel du constructeur indique quant à lui 41,6\,MJ/m\textsuperscript{3}N~\cite{mchp}, mais pour le gaz de ville japonais, qui n'est pas celui du réseau belge. Ce PCI est celui d'un gaz moyen : le pouvoir calorifique réel dépend de la composition du gaz distribué et le volume lu au compteur n'est pas corrigé aux conditions normales (0\,°C, 1,013\,bar). Il est mesuré à la pression de distribution et à la température ambiante, ce qui introduit une incertitude de quelques pour cent (section~\ref{sec:comparaison}).
+
+Sur les 115~minutes de l'essai, la cogénération a consommé 4,442\,m\textsuperscript{3} de gaz (environ 47,1\,kWh), produit 10,59\,kWh d'électricité et récupéré environ 17,7\,kWh de chaleur. L'évolution des puissances est représentée à la figure~\ref{fig:puissances}~:
 \begin{itemize}
-  \item la puissance du gaz consommé est de 22,5\,kW en moyenne (de 17,4 à 26,5\,kW), pour un débit moyen de 2,32\,m\textsuperscript{3}/h~;
-  \item la puissance thermique récupérée est stable, sans tendance au cours de l'essai, avec une moyenne de 9,2\,kW (de 8,3 à 10,4\,kW)~;
-  \item la puissance électrique, déduite du compteur, varie davantage d'un relevé à l'autre, de 3,5 à 7,3\,kW, avec une moyenne de 5,5\,kW.
+  \item la puissance du gaz consommé est de 24,6\,kW en moyenne (de 19,0 à 28,9\,kW), pour un débit moyen de 2,32\,m\textsuperscript{3}/h. Elle ne suit aucune tendance et oscille d'un relevé à l'autre, avec des creux à 19,0\,kW (70~min) et 20,0\,kW (100~min) et des pointes à 28,9\,kW (55~min) et 28,8\,kW (115~min)~;
+  \item la puissance thermique récupérée est stable, sans tendance au cours de l'essai, avec une moyenne de 9,2\,kW (de 8,3 à 10,4\,kW). Elle atteint déjà 9,2\,kW au premier relevé en fonctionnement (5~min)~;
+  \item la puissance électrique, déduite du compteur, varie davantage d'un relevé à l'autre, de 3,5 à 7,3\,kW, avec une moyenne de 5,5\,kW. Le premier relevé (4,4\,kW) est plus bas que la moyenne, et le minimum est atteint à 100~min.
 \end{itemize}
 La puissance électrique de sortie (\emph{W out}) affichée par le système d'acquisition est quant à elle restée à 6\,000\,W à chaque relevé en fonctionnement.
 
@@ -118,9 +120,9 @@ Leur évolution est représentée à la figure~\ref{fig:rendements} et leurs val
     \hline
     Rendement & Moyenne (\%) & Minimum (\%) & Maximum (\%) \\
     \hline
-    Électrique & 24,7 & 18,0 & 30,4 \\
-    Thermique & 41,8 & 33,0 & 56,9 \\
-    Global & 66,4 & 55,4 & 83,0 \\
+    Électrique & 22,6 & 16,5 & 27,8 \\
+    Thermique & 38,3 & 30,2 & 52,2 \\
+    Global & 60,9 & 50,8 & 76,1 \\
     \hline
   \end{tabular}
 \end{table}
@@ -130,4 +132,43 @@ Leur évolution est représentée à la figure~\ref{fig:rendements} et leurs val
   \includegraphics[width=0.9\textwidth]{Images/res_rendements.pdf}
   \caption{Évolution des rendements électrique, thermique et global}
   \label{fig:rendements}
+\end{figure}
+
+\subsection{Bilan sur l'ensemble de l'essai}
+\label{subsec:res-bilan}
+
+Les valeurs instantanées fluctuent fortement d'un relevé à l'autre (section~\ref{sec:methode}). Nous calculons donc aussi les rendements à partir des énergies cumulées sur les 115~minutes~:
+\begin{equation}
+  \eta_{\mathrm{el}} = \frac{E_{\mathrm{el}}}{E_{\mathrm{gaz}}},
+  \qquad
+  \eta_{\mathrm{th}} = \frac{Q_{\mathrm{th}}}{E_{\mathrm{gaz}}},
+  \qquad
+  \eta_{\mathrm{global}} = \eta_{\mathrm{el}} + \eta_{\mathrm{th}}
+  \label{eq:rendements_cumules}
+\end{equation}
+avec $E_{\mathrm{gaz}} = \Delta V \cdot \mathrm{PCI}$ (en kWh, avec $\mathrm{PCI} = 10{,}6$\,kWh/m\textsuperscript{3}), $E_{\mathrm{el}}$ la variation d'index du compteur d'électricité et $Q_{\mathrm{th}} = \sum_i P_{\mathrm{th},i} \cdot 5/60$ la chaleur récupérée. Les résultats sont repris dans le tableau~\ref{tab:bilan-essai} et la figure~\ref{fig:cumul} montre l'évolution des énergies cumulées.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Résultats sur l'ensemble de l'essai (115~min)}
+  \label{tab:bilan-essai}
+  \begin{tabular}{lcc}
+    \hline
+    Grandeur & Valeur & Moyenne sur l'essai \\
+    \hline
+    Gaz consommé & 4,442\,m\textsuperscript{3} (47,1\,kWh) & 24,6\,kW \\
+    Électricité produite & 10,59\,kWh & 5,5\,kW \\
+    Chaleur récupérée & 17,7\,kWh & 9,2\,kW \\
+    Rendement électrique $\eta_{\mathrm{el}}$ & 22,5\,\% & -- \\
+    Rendement thermique $\eta_{\mathrm{th}}$ & 37,6\,\% & -- \\
+    Rendement global $\eta_{\mathrm{global}}$ & 60,1\,\% & -- \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures_analyse/fig_energies_cumulees.png}
+  \caption{Énergies cumulées (gaz, chaleur récupérée, électricité)}
+  \label{fig:cumul}
 \end{figure}

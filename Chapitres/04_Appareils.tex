@@ -3,6 +3,27 @@
 
 Les mesures ont été relevées manuellement toutes les 5~minutes, depuis le démarrage de la cogénération (0~min) jusqu'à la fin de l'essai. Elles combinent quatre types d'appareils~: des sondes de température sur les canalisations, un analyseur de combustion pour les fumées, des compteurs d'énergie (gaz et électricité) et le système d'acquisition propre à la cogénération. Les sections suivantes présentent chacun d'eux et ce qu'ils nous ont permis de mesurer.
 
+\paragraph{Objectifs des mesures.} L'essai a pour but de vérifier si la cogénération atteint les performances annoncées par le constructeur (tableau~\ref{tab:caracteristiques}), comme lors d'une réception de l'installation. Le rendement se déduit du bilan entre l'énergie consommée (le gaz) et les énergies utiles produites (l'électricité et la chaleur) : il faut donc mesurer ces trois grandeurs avec le même pas de temps, et pas seulement observer le fonctionnement. Les températures du circuit hydraulique servent à suivre le transfert de la chaleur vers la cuve et les radiateurs, et l'analyseur de combustion à contrôler la qualité de la combustion. Le tableau~\ref{tab:objectifs} associe chaque objectif à la grandeur mesurée et à l'appareil utilisé.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Objectifs, grandeurs mesurées et appareils}
+  \label{tab:objectifs}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{3.1cm}}
+    \hline
+    Objectif & Grandeur mesurée & Appareil \\
+    \hline
+    Énergie consommée & Volume de gaz (m\textsuperscript{3}) & Compteur de gaz \\
+    Puissance et rendement électriques & Énergie électrique (kWh) & Compteur d'électricité \\
+    Puissance et rendement thermiques & \emph{Heat power} (MJ/h) & Acquisition de la cogénération \\
+    Suivi de la chaleur dans le circuit & Températures d'entrée et de sortie (°C) & Sondes Testo 115i \\
+    Qualité de la combustion et pertes par les fumées & O\textsubscript{2}, CO, CO\textsubscript{2}, températures (fumées, ambiante) & Analyseur Testo 320 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\paragraph{Déroulement de la campagne.} La campagne consiste en un essai unique de 115~minutes, réalisé au laboratoire sur la cogénération démarrée à froid (cuve à 15,7\,°C, air ambiant à environ 20\,°C). Un relevé manuel de tous les appareils est effectué toutes les 5~minutes, soit 24~relevés de 0 à 115~min, le premier servant de point de référence avant le démarrage de l'unité. À chaque relevé, les index des compteurs de gaz et d'électricité, les températures des six sondes, les mesures de l'analyseur de combustion et les valeurs affichées par l'acquisition sont notés. Les deux radiateurs, fermés au départ, sont ouverts à tour de rôle (65 et 75~min) puis refermés (95 et 110~min) afin de dissiper la chaleur produite (tableau~\ref{tab:evenements}). La cogénération s'est arrêtée d'elle-même juste après le dernier relevé, certainement parce que l'eau de la cuve a atteint la limite de 60\,°C (section~\ref{subsec:utilisation}), que les sondes à pince, qui mesurent la température de la paroi, ont pu sous-estimer. Le débit d'eau n'a pas été mesuré, ce qui limite l'exploitation des résultats (section~\ref{sec:limites}).
+
 \subsection{Sondes de température Testo 115i}
 \label{subsec:testo-115i}
 
@@ -55,10 +76,10 @@ Les puissances s'en déduisent par différence entre deux relevés successifs~: 
 \subsection{Système d'acquisition de la cogénération}
 \label{subsec:acquisition}
 
-La cogénération dispose de son propre système d'acquisition, constitué d'un ordinateur sur lequel tourne le logiciel \emph{GEC Monitor} du constructeur~\cite{acq}. L'ordinateur est relié à la carte d'affichage de l'unité par une liaison RS232C, avec un câble croisé~\cite{acq}. Le logiciel permet de visualiser en temps réel les données de fonctionnement, de les représenter sous forme de graphiques et de les enregistrer à intervalle réglable (de 1~seconde à 10~minutes), puis de les convertir au format CSV~\cite{acq}.
+La cogénération dispose de son propre système d'acquisition, constitué d'un ordinateur sur lequel tourne le logiciel \emph{GEC Monitor} du constructeur~\cite{acq}. L'ordinateur est relié à la carte d'affichage de l'unité par une liaison RS232C, avec un câble croisé~\cite{acq}. Le logiciel permet de visualiser en temps réel les données de fonctionnement, de les représenter sous forme de graphiques et de les enregistrer à intervalle réglable (de 1~seconde à 10~minutes), puis de les convertir au format CSV~\cite{acq}. Pour notre essai, l'enregistrement a été réglé sur un pas de 1~seconde.
 
-Dans notre essai, nous en avons extrait deux grandeurs, relevées à la même cadence de 5~minutes que les autres mesures~:
+Nous en avons extrait deux grandeurs, aux instants des relevés manuels, soit toutes les 5~minutes comme les autres mesures~:
 \begin{itemize}
-  \item la puissance thermique récupérée (\emph{Heat power}), exprimée en MJ/h~: divisée par 3,6, elle donne la puissance en kW~;
+  \item la puissance thermique récupérée (\emph{Heat power}), exprimée en MJ/h~: divisée par 3,6, elle donne la puissance en kW. Cette valeur est calculée par la cogénération à partir de ses mesures internes et restituée par le logiciel d'acquisition~\cite{acq}, qui ne détaille pas ce calcul~: nous la considérons comme une donnée fournie par l'unité, que nous n'avons pas pu vérifier par une mesure indépendante~;
   \item la puissance électrique de sortie (\emph{W out}), exprimée en W.
 \end{itemize}

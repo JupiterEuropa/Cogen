@@ -1,7 +1,7 @@
 \section{Description de l'installation}
 \label{sec:installation}
 
-L'installation étudiée est une unité de micro-cogénération AISIN (groupe Toyota), modèle GECC60A2NR, alimentée au gaz naturel. Elle est présentée à la figure~\ref{fig:vue-ensemble} et ses principales caractéristiques sont reprises dans le tableau~\ref{tab:caracteristiques}. Le schéma général de la figure~\ref{fig:schema-general} (page~\pageref{fig:schema-general}) permet de situer chaque élément cité dans ce chapitre par son repère.
+L'installation étudiée est une unité de micro-cogénération AISIN (groupe Toyota), modèle GECC60A2NR, alimentée au gaz naturel. Elle est présentée à la figure~\ref{fig:vue-ensemble} et ses principales caractéristiques sont reprises dans le tableau~\ref{tab:caracteristiques}. Le schéma général de la figure~\ref{fig:schema-general} permet de situer chaque élément cité dans ce chapitre par son repère.
 
 \begin{figure}[htbp]
   \centering
@@ -48,7 +48,7 @@ Le rendement global annoncé par le constructeur (85\,\%) est légèrement supé
   \item des transistors IGBT la convertissent en tension alternative monophasée de 202\,V à 50\,Hz, l'onduleur fonctionnant par modulation de largeur d'impulsion (MLI, \emph{PWM})~;
   \item l'onduleur délivre enfin une tension monophasée à trois fils (101\,V et 202\,V), envoyée vers la charge comme une alimentation du secteur.
 \end{enumerate}
-Ces tensions sont celles du manuel du constructeur, conçu pour le réseau japonais~; elles correspondent à la plaque signalétique de l'unité (sortie de 100 et 200\,V). Le réseau belge étant à 230\,V et 50\,Hz, la sortie de l'unité n'est pas directement compatible avec lui. Un transformateur est repéré « Transfo » sur les photos du cours~\cite{desc}~; son rôle exact dans l'adaptation à notre réseau reste à confirmer.
+Ces tensions sont celles du manuel du constructeur, conçu pour le réseau japonais~; elles correspondent à la plaque signalétique de l'unité (sortie de 100 et 200\,V). Le réseau belge étant à 230\,V et 50\,Hz, la sortie de l'unité n'est pas directement compatible avec lui. Un autotransformateur, repéré « Transfo » sur les photos du cours~\cite{desc}, est placé après l'onduleur pour adapter cette tension à celle de notre réseau (200\,V $\rightarrow$ 220--230\,V)~\cite{aisin,emonts}.
 Un relais de protection d'interconnexion, intégré à l'onduleur, déconnecte la cogénération du réseau en cas d'anomalie~\cite{mchp}. Des protections (disjoncteurs) assurent en outre la liaison avec le réseau du bâtiment, qui alimente les charges. Notons que l'installation n'est pas prévue pour fonctionner en cas de coupure du réseau~\cite{mchp}.
 
 \paragraph{Commande.} La face avant de l'unité regroupe le panneau de commande, le panneau de contrôle de l'onduleur, un compteur d'heures de fonctionnement, un interrupteur marche/arrêt, un arrêt d'urgence et deux protections (disjoncteurs ou fusibles, figure~\ref{fig:vue-commande}). Le générateur, quant à lui, est visible à la figure~\ref{fig:vue-generatrice}.
@@ -82,7 +82,7 @@ Le circuit comprend également un réservoir de liquide de refroidissement, qui 
 
 \paragraph{Échangeur des gaz d'échappement.} Placé sur le collecteur d'échappement (repère~11), il transfère la chaleur des fumées au liquide de refroidissement avant l'évacuation de celles-ci par la conduite de ventilation visible à la figure~\ref{fig:vue-ensemble}.
 
-\paragraph{Circuit d'eau de chauffage.} L'eau du circuit de chauffage est chauffée dans l'échangeur à plaques (repère~12). Dans les conditions de référence du constructeur, elle entre à 60\,°C et sort à 65\,°C, avec un débit de 34,1\,L/min, ce qui correspond à une puissance thermique de 11,7\,kW~\cite{mchp}. Elle est stockée dans une cuve (repère~14) qui fournit l'eau d'entrée de la cogénération et alimente le réseau d'utilisation (repères~15 à~18). La température d'entrée est donc celle de la cuve~: lorsque celle-ci atteint 60\,°C, la cogénération s'arrête (section~\ref{subsec:utilisation}). La cuve et la pompe de circulation de ce circuit ne font pas partie de l'unité~: elles sont fournies sur place (\emph{local procurement})~\cite{mchp}.
+\paragraph{Circuit d'eau de chauffage.} L'eau du circuit de chauffage est chauffée dans l'échangeur à plaques (repère~12). Dans les conditions de référence du constructeur, elle entre à 60\,°C et sort à 65\,°C, avec un débit de 34,1\,L/min (33,5\,L/min dans la présentation commerciale du constructeur~\cite{aisin}), ce qui correspond à une puissance thermique de 11,7\,kW~\cite{mchp}. Elle est stockée dans une cuve (repère~14) qui fournit l'eau d'entrée de la cogénération et alimente le réseau d'utilisation (repères~15 à~18). La température d'entrée est donc celle de la cuve~: lorsque celle-ci atteint 60\,°C, la cogénération s'arrête (section~\ref{subsec:utilisation}). La cuve et la pompe de circulation de ce circuit ne font pas partie de l'unité~: elles sont fournies sur place (\emph{local procurement})~\cite{mchp}.
 
 \begin{figure}[htbp]
   \centering
@@ -94,4 +94,48 @@ Le circuit comprend également un réservoir de liquide de refroidissement, qui 
 \subsection{Circuit hydraulique du laboratoire}
 \label{subsec:hydraulique}
 
-Pour dissiper la chaleur produite pendant l'essai, la cogénération est raccordée à une cuve d'eau et à deux radiateurs, un grand et un petit, reliés par une vanne mélangeuse à trois voies. L'eau chauffée par la cogénération est envoyée en haut de la cuve et descend vers le bas, d'où un circulateur la renvoie à l'échangeur de la cogénération. Les radiateurs jouent le rôle de consommateurs de chaleur~: c'est à leur niveau que la puissance thermique est mesurée à partir des températures d'entrée et de sortie, comme nous le verrons aux chapitres suivants.
+Pour dissiper la chaleur produite pendant l'essai, la cogénération est raccordée à une cuve d'eau et à deux radiateurs, un grand et un petit, reliés par une vanne mélangeuse à trois voies. L'eau chauffée par la cogénération est envoyée en haut de la cuve et descend vers le bas, d'où un circulateur la renvoie à l'échangeur de la cogénération. Les radiateurs jouent le rôle de consommateurs de chaleur~: c'est à leur niveau que la puissance thermique est mesurée à partir des températures d'entrée et de sortie, comme nous le verrons aux chapitres suivants. Le schéma de principe de ce circuit, avec l'emplacement des sondes de température, est donné à la figure~\ref{fig:pid}.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[font=\small, >=stealth,
+      box/.style={draw, minimum width=2.2cm, minimum height=0.9cm, align=center},
+      sonde/.style={circle, draw, fill=white, inner sep=1.5pt},
+      chaud/.style={red!70!black, thick},
+      froid/.style={blue!70!black, thick},
+      gaz/.style={orange!85!black, thick}]
+    % Gaz
+    \node[box] (vg) at (0,0) {Vanne\\gaz};
+    \node[box] (cg) at (3,0) {Compteur\\gaz};
+    \node[box, minimum width=2.6cm, minimum height=1.4cm] (co) at (6.2,0) {Cogénération};
+    \draw[gaz, ->] (vg) -- (cg);
+    \draw[gaz, ->] (cg) -- (co);
+    % Circuit primaire : cogénération -- cuve
+    \node[draw, rounded corners=10pt, minimum width=2.4cm, minimum height=3.2cm] (cuve) at (6.5,-4.2) {Cuve};
+    \node[circle, draw, minimum size=0.6cm] (circ) at (9,0) {};
+    \node at (9,0.7) {Circulateur};
+    \draw[chaud] (co.east) -- (circ.west);
+    \draw[chaud, ->] (circ.east) -- (10.5,0) -- (10.5,-3.0) -- (7.7,-3.0);
+    \draw[froid] (7.7,-5.4) -- (12,-5.4) -- (12,1.2) -- (6.2,1.2) -- (co.north);
+    \node[sonde, label=left:{Ballon E (750)}] at (10.5,-1.5) {};
+    \node[sonde, label=below:{Ballon S (011)}] at (11.2,-5.4) {};
+    % Circuit des radiateurs
+    \node[box, minimum width=1.8cm] (vm) at (3.2,-3.4) {Vanne\\3 voies};
+    \draw[chaud] (cuve.west |- vm) -- (vm.east);
+    \node[box, minimum width=2.4cm] (gr) at (1.5,-8) {Grand\\radiateur};
+    \node[box, minimum width=2.4cm] (pr) at (4.8,-8) {Petit\\radiateur};
+    \draw[chaud] (vm.south) -- (3.2,-6.4);
+    \draw[chaud] (1.5,-6.4) -- (4.8,-6.4);
+    \draw[chaud, ->] (1.5,-6.4) -- (gr.north);
+    \draw[chaud, ->] (4.8,-6.4) -- (pr.north);
+    \draw[froid, ->] (gr.south) -- (1.5,-9.4) -- (7.1,-9.4) -- (7.1,-5.8);
+    \draw[froid] (pr.south) -- (4.8,-9.4);
+    \node[sonde, label=left:{E (249)}] at (1.5,-6.95) {};
+    \node[sonde, label=left:{S (834)}] at (1.5,-8.95) {};
+    \node[sonde, label=left:{E (094b)}] at (4.8,-6.95) {};
+    \node[sonde, label=left:{S (531)}] at (4.8,-8.95) {};
+  \end{tikzpicture}}
+  \caption{Schéma de principe du circuit hydraulique du laboratoire (rouge~: eau chaude, bleu~: eau refroidie, orange~: gaz). Les cercles indiquent les sondes Testo~115i, avec leur numéro (E~: entrée, S~: sortie) ; ils correspondent au tableau~\ref{tab:sondes}}
+  \label{fig:pid}
+\end{figure}

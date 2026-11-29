@@ -1,83 +1,41 @@
 \section{Analyses}
 \label{sec:analyses}
 
-% Interprétation des résultats et comparaison avec les valeurs du constructeur.
-
-% =====================================================================
-% Chapitres 6 à 9 du rapport « Banc d'essai cogénération »
-% À coller à la place des sections vides « Analyses », « Avantages »,
-% « Inconvénients » et « Conclusion ».
-%
-% Paquets nécessaires : amsmath, graphicx, booktabs (+ url/hyperref
-% pour la bibliographie). Les figures sont dans le dossier
-% figures_analyse/ (à copier à côté du fichier .tex principal).
-% Les références existantes [1] à [7] sont écrites en dur ; les
-% nouvelles références (\cite{...}) sont à ajouter à la bibliographie
-% (voir le bloc commenté à la fin de ce fichier).
-% =====================================================================
-
-Ce chapitre interprète les résultats du chapitre~5 et les compare aux
-valeurs du constructeur (tableau~1). Sauf mention contraire, les
-grandeurs sont calculées sur l'ensemble de l'essai (115~min), à partir
+Ce chapitre interprète les résultats du chapitre~\ref{sec:resultats} et les compare aux
+valeurs du constructeur (tableau~\ref{tab:caracteristiques}). Sauf mention contraire, les
+grandeurs analysées sont celles calculées sur l'ensemble de l'essai (115~min), à partir
 des variations d'index des compteurs et de la puissance thermique
-fournie par le programme d'acquisition.
+fournie par le programme d'acquisition (section~\ref{subsec:res-bilan}).
 
 \subsection{Méthode : énergies cumulées plutôt que valeurs instantanées}
 \label{sec:methode}
 
-Les rendements du tableau~4 sont des moyennes de rapports calculés tous
+Les rendements du tableau~\ref{tab:rendements} sont des moyennes de rapports calculés tous
 les 5~minutes. Or ces rapports fluctuent fortement : le rendement global
-instantané varie de 55,4 à 83,0~\%, alors que la puissance thermique
+instantané varie de 50,8 à 76,1~\%, alors que la puissance thermique
 est quasi constante (de 8,3 à 10,4~kW). Cette dispersion vient du
 fait que la puissance du gaz consommé varie de
-17,4 à 26,5~kW alors qu'un moteur à régime stable ne devrait pas présenter de
+19,0 à 28,9~kW alors qu'un moteur à régime stable ne devrait pas présenter de
 telles variations. Chaque pas de 5~minutes ne correspond qu'à environ
 0,2~m$^3$ de gaz : une incertitude d'une minute sur l'instant de lecture
 du compteur manuel suffit à modifier la puissance de $\pm 20$~\%. Les
-valeurs instantanées, y compris le maximum de 83~\% à 70~min, sont donc
-des erreurs de mesure et non un fonctionnement réel proche des 85~\%
-du constructeur.
+valeurs instantanées, y compris le maximum de 76~\% à 70~min, sont donc
+des erreurs de mesure et non un fonctionnement réel.
 
 Afin de s'affranchir de ce bruit, nous travaillons sur les énergies
-cumulées sur la durée de l'essai :
-\begin{equation}
-  \eta_{\mathrm{el}} = \frac{E_{\mathrm{el}}}{E_{\mathrm{gaz}}},
-  \qquad
-  \eta_{\mathrm{th}} = \frac{Q_{\mathrm{th}}}{E_{\mathrm{gaz}}},
-  \qquad
-  \eta_{\mathrm{global}} = \eta_{\mathrm{el}} + \eta_{\mathrm{th}}
-  \label{eq:rendements_cumules}
-\end{equation}
-avec $E_{\mathrm{gaz}} = \Delta V \cdot \rho \cdot \mathrm{PCI}/3{,}6$
-(en kWh, avec $\rho \cdot \mathrm{PCI} = 35$~MJ/m$^3$),
-$E_{\mathrm{el}}$ la variation d'index du compteur d'électricité et
-$Q_{\mathrm{th}} = \sum_i P_{\mathrm{th},i} \cdot 5/60$ la chaleur
-récupérée. Sur 115~minutes, la cogénération a consommé 43,2~kWh de gaz
-(4,442~m$^3$), produit 10,59~kWh d'électricité et récupéré 17,7~kWh de
-chaleur, soit :
-\begin{equation}
-  \eta_{\mathrm{el}} = 24{,}5~\%, \qquad
-  \eta_{\mathrm{th}} = 41{,}0~\%, \qquad
-  \eta_{\mathrm{global}} = 65{,}5~\%
-\end{equation}
-Ces valeurs sont proches des moyennes du tableau~4 (24,7~\%, 41,8~\%
-et 66,4~\%), mais elles sont moins sensibles aux erreurs de lecture.
+cumulées sur la durée de l'essai (tableau~\ref{tab:bilan-essai}). Les rendements
+obtenus (22,5~\%, 37,6~\% et 60,1~\%) sont proches des moyennes du
+tableau~\ref{tab:rendements} (22,6~\%, 38,3~\% et 60,9~\%), mais ils sont moins
+sensibles aux erreurs de lecture.
 La figure~\ref{fig:cumul} montre que les trois énergies cumulées évoluent
 linéairement avec le temps, ce qui confirme un régime stable dès les
 premières minutes.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.9\textwidth]{figures_analyse/fig_energies_cumulees.png}
-  \caption{Énergies cumulées (gaz, chaleur récupérée, électricité)}
-  \label{fig:cumul}
-\end{figure}
 
 \subsection{Comparaison avec les valeurs du constructeur}
 \label{sec:comparaison}
 
 Le tableau~\ref{tab:comparaison} compare les valeurs mesurées à celles
-du constructeur (tableau~1).
+du constructeur (tableau~\ref{tab:caracteristiques}).
 
 \begin{table}[htbp]
   \centering
@@ -87,31 +45,34 @@ du constructeur (tableau~1).
     \toprule
     Grandeur & Constructeur & Mesuré & Écart \\
     \midrule
-    Puissance du gaz (kW)          & 20,8 & 22,5 & $+8$~\% \\
+    Puissance du gaz (kW)          & 20,8 & 24,6 & $+18$~\% \\
     Puissance électrique (kW)      & 6,0  & 5,5  & $-8$~\% \\
     Puissance thermique (kW)       & 11,7 & 9,2  & $-21$~\% \\
-    Rendement électrique (\%)      & 28,8 & 24,5 & $-4{,}3$ points \\
-    Rendement thermique (\%)       & 56,2 & 41,0 & $-15{,}2$ points \\
-    Rendement global (\%)          & 85,0 & 65,5 & $-19{,}5$ points \\
+    Rendement électrique (\%)      & 28,8 & 22,5 & $-6{,}3$ points \\
+    Rendement thermique (\%)       & 56,2 & 37,6 & $-18{,}6$ points \\
+    Rendement global (\%)          & 85,0 & 60,1 & $-24{,}9$ points \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-Le rendement global mesuré est inférieur de près de 20 points à celui du
-constructeur. Cet écart se répartit entre une baisse de 4,3~points sur
-le rendement électrique et de 15,2~points sur le rendement thermique.
+Le rendement global mesuré est inférieur de près de 25 points à celui du
+constructeur (24,9~points). Cet écart se répartit entre une baisse de 6,3~points sur
+le rendement électrique et de 18,6~points sur le rendement thermique.
+Les écarts sont exprimés de deux façons : en pourcentage de la valeur du constructeur
+pour les puissances (écart relatif), et en points de pourcentage pour les rendements, car un
+rendement est déjà un pourcentage et que l'écart relatif serait difficile à lire
+(par exemple $-18{,}6$~points sur 56,2~\% correspondent à $-33$~\%).
 Plusieurs éléments permettent de nuancer ou d'expliquer ces écarts.
 
-\paragraph{Puissance du gaz.} La puissance du gaz dépend du produit
-$\rho \cdot \mathrm{PCI}$ supposé, qui est une valeur générique, et du
+\paragraph{Puissance du gaz.} La puissance du gaz dépend du PCI supposé
+(10,6 kWh par Nm$^3$, d'après \cite{emonts}), qui est une valeur moyenne, et du
 volume lu au compteur, qui n'est pas corrigé en pression et en
 température. Le pouvoir calorifique réel du gaz distribué (indiqué par
 le gestionnaire de réseau ou sur une facture) peut s'écarter de
 quelques pour cent de notre hypothèse. La valeur du constructeur est donnée dans des conditions de
-référence (100~kPa, 25~°C, 30~\% d'humidité) et la base de calcul
-(PCI ou PCS) n'est pas précisée dans [3] ; elle devrait être vérifiée,
-car un rendement exprimé sur PCS serait inférieur d'environ 10~\% à un
-rendement exprimé sur PCI.
+référence (100~kPa, 25~°C, 30~\% d'humidité) et ses rendements sont
+exprimés sur le PCI~\cite{mchp}, comme les nôtres : la comparaison est donc faite
+sur la même base.
 
 \paragraph{Puissance électrique.} La puissance électrique de sortie
 (\emph{W out}) affichée par le logiciel d'acquisition reste exactement à 6\,000~W à chaque
@@ -130,18 +91,14 @@ raisonne avec un retour à 60~°C, alors que celui de notre essai se situe
 entre 20 et 49~°C, ce qui favorise plutôt l'échange avec le liquide de
 refroidissement. Le débit n'a pas été mesuré, mais il peut être estimé à
 partir de l'écart de température entre l'entrée et la sortie du ballon
-(7,9 à 11,1~°C, moyenne de 9,6~°C) :
-\begin{equation}
-  \dot{m} = \frac{P_{\mathrm{th}}}{c_p \,\Delta T}
-  \approx \frac{9{,}2}{4{,}186 \times 9{,}6} \approx 0{,}23~\mathrm{kg/s}
-  \approx 14~\mathrm{L/min}
-\end{equation}
+(7,9 à 11,1~°C, moyenne de 9,6~°C) par $\dot{m} = P_{\mathrm{th}}/(c_p \,\Delta T)$, ce qui
+donne environ 0,23~kg/s, soit 14~L/min.
 Cette estimation (de 11 à 17~L/min selon le relevé) suppose que la
 puissance thermique de l'acquisition est correcte ; elle ne peut donc
 pas la valider. Elle indique toutefois que le débit réel était nettement
 inférieur aux 34,1~L/min du constructeur : avec 34,1~L/min et un écart
-de 9,6~K, la puissance serait de 22~kW, soit toute la puissance du gaz
-consommé, ce qui est impossible. Notre essai ne s'est donc déroulé ni
+de 9,6~K, la puissance serait de 23~kW qui, avec les 5,5~kW électriques, dépasserait
+la puissance du gaz consommé (24,6~kW), ce qui est impossible. Notre essai ne s'est donc déroulé ni
 au débit ni à la température de retour de référence, et les écarts du
 tableau~\ref{tab:comparaison} ne sont pas comparables au
 point de fonctionnement du constructeur. Pour une exploitation correcte,
@@ -153,12 +110,12 @@ d'un prochain essai.
 
 La figure~\ref{fig:bilan} compare la répartition de l'énergie du gaz (énergie consommée)
 selon le constructeur et selon notre essai. Les pertes passent de
-15,0~\% à 34,5~\%.
+15,0~\% à 39,9~\%.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.9\textwidth]{figures_analyse/fig_bilan_energetique.png}
-  \caption{Répartition de l'énergie du gaz (base PCI) : valeurs du
+  \caption[Répartition de l'énergie du gaz (base PCI)]{Répartition de l'énergie du gaz (base PCI) : valeurs du
   constructeur et valeurs mesurées}
   \label{fig:bilan}
 \end{figure}
@@ -170,7 +127,7 @@ l'analyseur de combustion :
   Siegert $q_A = (T_{\mathrm{fum}} - T_{\mathrm{amb}}) \left(\frac{A_2}{21 - \mathrm{O}_2} + B\right)$,
   avec les coefficients usuels du gaz naturel ($A_2 = 0{,}66$ et
   $B = 0{,}009$). Avec un écart de température de 45~°C environ et
-  8,8~\% d'O$_2$, on obtient $q_A \approx 2{,}8$~\% (0,64~kW) ;
+  8,8~\% d'O$_2$, on obtient $q_A \approx 2{,}8$~\% (0,69~kW) ;
   \item \emph{le CO imbrûlé}, dont la combustion libérerait environ
   0,2~\% de l'énergie du gaz (calcul à partir du rapport
   $\mathrm{CO}/(\mathrm{CO} + \mathrm{CO}_2)$ et des pouvoirs
@@ -178,12 +135,12 @@ l'analyseur de combustion :
 \end{itemize}
 Ces deux postes ne représentent que 3~\% de l'énergie du gaz : les
 fumées ne sont donc pas la cause principale de l'écart. Il reste
-environ 31,5~\% d'énergie non expliquée, contre 15~\% pour le
+environ 37~\% d'énergie non expliquée, contre 15~\% pour le
 constructeur. Elle regroupe plusieurs postes que nos mesures ne
 permettent pas de séparer : les pertes du générateur et de l'onduleur,
 la chaleur cédée à l'air de l'armoire par le moteur et le circuit de
 refroidissement, un
-éventuel passage dans le radiateur interne (section~2.2), les
+éventuel passage dans le radiateur interne (section~\ref{subsec:fonctionnement}), les
 hydrocarbures imbrûlés d'un moteur à mélange pauvre (non mesurés), et
 enfin les erreurs sur le pouvoir calorifique et sur la puissance
 thermique de l'acquisition.
@@ -200,11 +157,11 @@ plus grande de la chaleur.
 
 \begin{table}[htbp]
   \centering
-  \caption{Vitesse d'échauffement de l'eau du ballon (K/min)}
+  \caption{Vitesse d'échauffement de l'eau du ballon (K/min), la sortie du ballon étant le retour vers la cogénération}
   \label{tab:pentes}
   \begin{tabular}{lccc}
     \toprule
-    Fenêtre (min) & Entrée du ballon & Sortie du ballon (retour) & Radiateurs \\
+    Fenêtre (min) & Entrée ballon & Sortie ballon & Radiateurs \\
     \midrule
     30 à 60  & 0,34 & 0,36 & fermés \\
     60 à 90  & 0,27 & 0,29 & ouverts \\
@@ -252,13 +209,15 @@ de grandeur que les valeurs du tableau~\ref{tab:bilan_cuve}. Ce bilan
 reste toutefois une estimation, car il repose sur un débit non mesuré
 et sur des sondes dont la précision est de $\pm 1{,}3$~K.
 
+\paragraph{Petit radiateur.} Entre 65 et 90~min, la sortie du petit radiateur est légèrement plus chaude que son entrée (de 0,4 à 1,2~K), alors qu'un radiateur ne peut que céder de la chaleur à la pièce. Cet écart est inférieur à la précision de $\pm 1{,}3$~K des sondes~: il n'est donc pas significatif, et ce radiateur ne permet pas de déduire une puissance dissipée. Plusieurs causes sont possibles, que nos mesures ne permettent pas de départager~: un décalage entre les deux sondes (à l'arrêt, les sondes du grand radiateur affichent déjà 0,5~K d'écart), une mesure de la température de la paroi et non de l'eau, ou un débit très faible dans ce radiateur, dont les deux extrémités se mettent alors à la température de la canalisation. Pour corriger ce décalage, il aurait fallu comparer les sondes dans un même bain avant l'essai.
+
 \subsection{Composition des fumées}
 \label{sec:fumees}
 
 \paragraph{Excès d'air.} À partir de la teneur en O$_2$, le coefficient
 d'excès d'air $\lambda = 21/(21 - \mathrm{O}_2)$ vaut 1,74 en moyenne
 (de 1,62 à 2,12). Le moteur fonctionne donc bien en mélange pauvre,
-comme annoncé à la section~3.1.
+comme annoncé à la section~\ref{subsec:prod-elec}.
 
 \paragraph{Vérification du CO$_2$.} L'analyseur ne mesure pas le CO$_2$ :
 il le calcule à partir de l'O$_2$ et du CO$_2$ maximal du combustible
@@ -296,9 +255,9 @@ ne permettent pas d'établir un lien.
 
 \paragraph{Repères sur les niveaux de CO.} Les seuils d'exposition
 usuels (de l'ordre de 35~ppm sur 8~heures, 200~ppm sur 15~minutes et
-1\,200~ppm pour un danger immédiat pour la vie [1]) sont largement
+1\,200~ppm pour un danger immédiat pour la vie~\cite{msss}) sont largement
 dépassés par les gaz d'échappement : l'évacuation des fumées vers
-l'extérieur par la conduite de ventilation (figure~2) est donc
+l'extérieur par la conduite de ventilation (figure~\ref{fig:vue-ensemble}) est donc
 indispensable. Pour les émissions, la Région de Bruxelles-Capitale
 impose aux moteurs au gaz naturel neufs de cogénération de 20~kW et plus
 une valeur limite de 112,5~mg/Nm$^3$ de CO à 15~\% d'O$_2$
@@ -329,11 +288,29 @@ une économie positive. Les résultats sont :
 \begin{itemize}
   \item avec les valeurs du constructeur ($\eta_{\mathrm{el}} = 28{,}8$~\%
   et $\eta_{\mathrm{th}} = 56{,}2$~\%) : $\mathrm{PES} = +14{,}7$~\% ;
-  \item avec nos valeurs mesurées ($\eta_{\mathrm{el}} = 24{,}5$~\%
-  et $\eta_{\mathrm{th}} = 41{,}0$~\%) : $\mathrm{PES} = -8{,}4$~\%.
+  \item avec nos valeurs mesurées ($\eta_{\mathrm{el}} = 22{,}5$~\%
+  et $\eta_{\mathrm{th}} = 37{,}6$~\%) : $\mathrm{PES} = -18{,}1$~\%.
 \end{itemize}
 À performances mesurées, la cogénération consomme donc plus de gaz que
 la production séparée. Pour atteindre une économie nulle avec notre
 rendement électrique, il aurait fallu un rendement thermique d'au moins
-48~\%. Ce résultat dépend du fonctionnement au point nominal, et il suppose
+51~\%. Ce résultat dépend du fonctionnement au point nominal, et il suppose
 que toute la chaleur produite est utilisée.
+
+La présentation commerciale du constructeur~\cite{aisin} annonce quant à elle une économie d'énergie primaire de 35 à 40~\%, soit bien plus que nos +14,7~\% calculés avec ses propres rendements. Cet écart vient des rendements de référence de la production séparée~: les schémas de la présentation correspondent à des références nettement plus basses, de l'ordre de 35~\% pour l'électricité (valeur implicite que nous en déduisons, qui inclut les pertes de distribution), alors que les valeurs harmonisées européennes que nous utilisons sont de 52,5~\% pour l'électricité. Notre calcul est donc plus prudent.
+
+\subsection{Limites de la campagne de mesure}
+\label{sec:limites}
+
+Les écarts observés avec le constructeur doivent être lus à la lumière des faiblesses de notre campagne de mesure, qui limitent la portée des conclusions~:
+\begin{itemize}
+  \item \emph{le débit d'eau n'a pas été mesuré}~: la puissance thermique repose entièrement sur la valeur \emph{Heat power} calculée par la cogénération à partir de ses mesures internes, dont nous ne connaissons pas le calcul exact et que nous ne pouvons pas valider. Le rendement thermique (37,6~\%), et donc le rendement global, est la grandeur la moins fiable de l'essai~;
+  \item \emph{un seul essai de 115~minutes}, sans répétition~: l'installation est partie à froid (cuve à 15,7~°C) et la température de référence de 60~°C n'a été atteinte que tout à la fin, où la cogénération s'est arrêtée d'elle-même, certainement à cause de cette limite. L'essai n'a donc jamais comporté de régime établi à la température de référence. Nous ne pouvons donc pas comparer nos résultats au point de fonctionnement du constructeur, ni évaluer leur reproductibilité~;
+  \item \emph{relevés manuels toutes les 5~minutes}~: les index des compteurs sont lus à la main, à des instants peu précis, sur un pas où l'énergie consommée est faible. Les valeurs instantanées sont inutilisables (section~\ref{sec:methode}) et seuls les bilans cumulés sont exploitables~;
+  \item \emph{précision des sondes de température}~: les sondes à pince mesurent la paroi et ont une précision de $\pm 1{,}3$~K, du même ordre que les écarts de température aux radiateurs (2 à 5~K). Elles n'ont pas été comparées entre elles avant l'essai et les puissances dissipées par les radiateurs n'ont donc pas pu être calculées~;
+  \item \emph{conditions de l'essai peu contrôlées}~: l'ouverture des radiateurs (65 et 75~min) a modifié le fonctionnement en cours d'essai et le volume de la cuve n'a pas été relevé, ce qui empêche un bilan de chaleur précis~;
+  \item \emph{hypothèses sur le gaz}~: le PCI (10,6\,kWh/Nm$^3$) est une valeur moyenne de la littérature et le volume n'est pas corrigé en pression et en température (section~\ref{sec:comparaison}). La puissance du gaz, dont dépendent tous les rendements, est donc connue à quelques pour cent près seulement~;
+  \item \emph{analyseur de combustion}~: le CO$_2$ affiché est très probablement faux, car l'analyseur n'était pas réglé sur le gaz naturel (section~\ref{sec:fumees}). La mesure de CO dépend en outre de la position de la sonde dans le conduit, et les NO$_x$ et les hydrocarbures imbrûlés ne sont pas mesurés~;
+  \item \emph{puissance électrique de l'acquisition inutilisable}~: elle reste figée à 6\,000~W (section~\ref{sec:comparaison}), et seul le compteur d'énergie a pu être utilisé.
+\end{itemize}
+Pour un prochain essai, nous recommandons de mesurer le débit d'eau, d'automatiser aussi le relevé des compteurs de gaz et d'électricité (le logiciel d'acquisition enregistrait déjà toutes les secondes), de prolonger l'essai jusqu'à un régime établi à la température de retour de référence, de comparer les sondes avant l'essai, de régler l'analyseur sur le gaz naturel et de relever le volume de la cuve ainsi que la pression et la température du gaz.

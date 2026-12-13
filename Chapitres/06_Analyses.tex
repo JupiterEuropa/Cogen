@@ -12,20 +12,20 @@ fournie par le programme d'acquisition (section~\ref{subsec:res-bilan}).
 
 Les rendements du tableau~\ref{tab:rendements} sont des moyennes de rapports calculés tous
 les 5~minutes. Or ces rapports fluctuent fortement : le rendement global
-instantané varie de 50,8 à 76,1~\%, alors que la puissance thermique
+instantané varie de 54,7 à 81,9~\%, alors que la puissance thermique
 est quasi constante (de 8,3 à 10,4~kW). Cette dispersion vient du
 fait que la puissance du gaz consommé varie de
-19,0 à 28,9~kW alors qu'un moteur à régime stable ne devrait pas présenter de
+17,6 à 26,8~kW alors qu'un moteur à régime stable ne devrait pas présenter de
 telles variations. Chaque pas de 5~minutes ne correspond qu'à environ
 0,2~m$^3$ de gaz : une incertitude d'une minute sur l'instant de lecture
 du compteur manuel suffit à modifier la puissance de $\pm 20$~\%. Les
-valeurs instantanées, y compris le maximum de 76~\% à 70~min, sont donc
+valeurs instantanées, y compris le maximum de 82~\% à 70~min, sont donc
 des erreurs de mesure et non un fonctionnement réel.
 
 Afin de s'affranchir de ce bruit, nous travaillons sur les énergies
 cumulées sur la durée de l'essai (tableau~\ref{tab:bilan-essai}). Les rendements
-obtenus (22,5~\%, 37,6~\% et 60,1~\%) sont proches des moyennes du
-tableau~\ref{tab:rendements} (22,6~\%, 38,3~\% et 60,9~\%), mais ils sont moins
+obtenus (24,2~\%, 40,5~\% et 64,7~\%) sont proches des moyennes du
+tableau~\ref{tab:rendements} (24,3~\%, 41,2~\% et 65,5~\%), mais ils sont moins
 sensibles aux erreurs de lecture.
 La figure~\ref{fig:cumul} montre que les trois énergies cumulées évoluent
 linéairement avec le temps, ce qui confirme un régime stable dès les
@@ -43,33 +43,36 @@ du constructeur (tableau~\ref{tab:caracteristiques}).
   \label{tab:comparaison}
   \begin{tabular}{lccc}
     \toprule
-    Grandeur & Constructeur & Mesuré & Écart \\
+    Grandeur & Constructeur & Mesuré & Écart relatif \\
     \midrule
-    Puissance du gaz (kW)          & 20,8 & 24,6 & $+18$~\% \\
+    Puissance du gaz (kW)          & 20,8 & 22,8 & $+10$~\% \\
     Puissance électrique (kW)      & 6,0  & 5,5  & $-8$~\% \\
     Puissance thermique (kW)       & 11,7 & 9,2  & $-21$~\% \\
-    Rendement électrique (\%)      & 28,8 & 22,5 & $-6{,}3$ points \\
-    Rendement thermique (\%)       & 56,2 & 37,6 & $-18{,}6$ points \\
-    Rendement global (\%)          & 85,0 & 60,1 & $-24{,}9$ points \\
+    Rendement électrique (\%)      & 28,8 & 24,2 & $-16$~\% \\
+    Rendement thermique (\%)       & 56,2 & 40,5 & $-28$~\% \\
+    Rendement global (\%)          & 85,0 & 64,7 & $-24$~\% \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-Le rendement global mesuré est inférieur de près de 25 points à celui du
-constructeur (24,9~points). Cet écart se répartit entre une baisse de 6,3~points sur
-le rendement électrique et de 18,6~points sur le rendement thermique.
-Les écarts sont exprimés de deux façons : en pourcentage de la valeur du constructeur
-pour les puissances (écart relatif), et en points de pourcentage pour les rendements, car un
-rendement est déjà un pourcentage et que l'écart relatif serait difficile à lire
-(par exemple $-18{,}6$~points sur 56,2~\% correspondent à $-33$~\%).
+L'écart relatif est la différence entre la valeur mesurée et la valeur du constructeur,
+rapportée à cette dernière.
+Le rendement global mesuré est inférieur de 24~\% à celui du
+constructeur. Cette baisse est de 16~\% pour le rendement électrique et de
+28~\% pour le rendement thermique, qui est donc le plus touché.
 Plusieurs éléments permettent de nuancer ou d'expliquer ces écarts.
 
 \paragraph{Puissance du gaz.} La puissance du gaz dépend du PCI supposé
-(10,6 kWh par Nm$^3$, d'après \cite{emonts}), qui est une valeur moyenne, et du
-volume lu au compteur, qui n'est pas corrigé en pression et en
-température. Le pouvoir calorifique réel du gaz distribué (indiqué par
-le gestionnaire de réseau ou sur une facture) peut s'écarter de
-quelques pour cent de notre hypothèse. La valeur du constructeur est donnée dans des conditions de
+(10,36 kWh par m$^3$(n), déduit d'un PCS de 11,50 kWh/m$^3$(n) pour le gaz H belge~\cite{creg}),
+du facteur de correction du volume lu au compteur
+(0,951, pour une surpression de 21~mbar et une température de 20~°C). Ces valeurs sont des hypothèses~: le PCS de Liège
+n'a pas été retrouvé pour le mois de l'essai, le rapport PCS/PCI de 1,11 est
+approximatif et la pression et la température du gaz n'ont pas été relevées.
+Par rapport au PCI de 10,6~kWh/Nm$^3$ de départ~\cite{emonts}, cette correction
+réduit la puissance du gaz de 7~\% (de 24,6 à 22,8~kW) et augmente d'autant les rendements
+(le rendement global passe de 60,1 à 64,7~\%). La puissance du gaz reste de 10~\% supérieure à celle du
+constructeur. Une variation de 1~\% du PCI ou du facteur $f$ modifie les rendements de
+1~\% de leur valeur. La valeur du constructeur est donnée dans des conditions de
 référence (100~kPa, 25~°C, 30~\% d'humidité) et ses rendements sont
 exprimés sur le PCI~\cite{mchp}, comme les nôtres : la comparaison est donc faite
 sur la même base.
@@ -98,7 +101,7 @@ puissance thermique de l'acquisition est correcte ; elle ne peut donc
 pas la valider. Elle indique toutefois que le débit réel était nettement
 inférieur aux 34,1~L/min du constructeur : avec 34,1~L/min et un écart
 de 9,6~K, la puissance serait de 23~kW qui, avec les 5,5~kW électriques, dépasserait
-la puissance du gaz consommé (24,6~kW), ce qui est impossible. Notre essai ne s'est donc déroulé ni
+la puissance du gaz consommé (22,8~kW), ce qui est impossible. Notre essai ne s'est donc déroulé ni
 au débit ni à la température de retour de référence, et les écarts du
 tableau~\ref{tab:comparaison} ne sont pas comparables au
 point de fonctionnement du constructeur. Pour une exploitation correcte,
@@ -110,7 +113,7 @@ d'un prochain essai.
 
 La figure~\ref{fig:bilan} compare la répartition de l'énergie du gaz (énergie consommée)
 selon le constructeur et selon notre essai. Les pertes passent de
-15,0~\% à 39,9~\%.
+15,0~\% à 35,3~\%.
 
 \begin{figure}[htbp]
   \centering
@@ -127,7 +130,7 @@ l'analyseur de combustion :
   Siegert $q_A = (T_{\mathrm{fum}} - T_{\mathrm{amb}}) \left(\frac{A_2}{21 - \mathrm{O}_2} + B\right)$,
   avec les coefficients usuels du gaz naturel ($A_2 = 0{,}66$ et
   $B = 0{,}009$). Avec un écart de température de 45~°C environ et
-  8,8~\% d'O$_2$, on obtient $q_A \approx 2{,}8$~\% (0,69~kW) ;
+  8,8~\% d'O$_2$, on obtient $q_A \approx 2{,}8$~\% (0,64~kW) ;
   \item \emph{le CO imbrûlé}, dont la combustion libérerait environ
   0,2~\% de l'énergie du gaz (calcul à partir du rapport
   $\mathrm{CO}/(\mathrm{CO} + \mathrm{CO}_2)$ et des pouvoirs
@@ -135,7 +138,7 @@ l'analyseur de combustion :
 \end{itemize}
 Ces deux postes ne représentent que 3~\% de l'énergie du gaz : les
 fumées ne sont donc pas la cause principale de l'écart. Il reste
-environ 37~\% d'énergie non expliquée, contre 15~\% pour le
+environ 32~\% d'énergie non expliquée, contre 15~\% pour le
 constructeur. Elle regroupe plusieurs postes que nos mesures ne
 permettent pas de séparer : les pertes du générateur et de l'onduleur,
 la chaleur cédée à l'air de l'armoire par le moteur et le circuit de
@@ -258,14 +261,7 @@ usuels (de l'ordre de 35~ppm sur 8~heures, 200~ppm sur 15~minutes et
 1\,200~ppm pour un danger immédiat pour la vie~\cite{msss}) sont largement
 dépassés par les gaz d'échappement : l'évacuation des fumées vers
 l'extérieur par la conduite de ventilation (figure~\ref{fig:vue-ensemble}) est donc
-indispensable. Pour les émissions, la Région de Bruxelles-Capitale
-impose aux moteurs au gaz naturel neufs de cogénération de 20~kW et plus
-une valeur limite de 112,5~mg/Nm$^3$ de CO à 15~\% d'O$_2$
-\cite{bxl_cogeneration}. Notre mesure convertie dans les mêmes
-conditions (1~ppm de CO $=$ 1,25~mg/Nm$^3$) vaut environ 300~mg/Nm$^3$,
-soit 2,7 fois cette limite (environ 800~mg/Nm$^3$ à 5~\% d'O$_2$). Cette
-limite montre que la cogen de l'école n'est pas au
-niveau des exigences actuelles. Nous n'avons pas mesuré les NO$_x$.
+indispensable.
 
 \subsection{Économie d'énergie primaire}
 \label{sec:pes}
@@ -288,13 +284,13 @@ une économie positive. Les résultats sont :
 \begin{itemize}
   \item avec les valeurs du constructeur ($\eta_{\mathrm{el}} = 28{,}8$~\%
   et $\eta_{\mathrm{th}} = 56{,}2$~\%) : $\mathrm{PES} = +14{,}7$~\% ;
-  \item avec nos valeurs mesurées ($\eta_{\mathrm{el}} = 22{,}5$~\%
-  et $\eta_{\mathrm{th}} = 37{,}6$~\%) : $\mathrm{PES} = -18{,}1$~\%.
+  \item avec nos valeurs mesurées ($\eta_{\mathrm{el}} = 24{,}2$~\%
+  et $\eta_{\mathrm{th}} = 40{,}5$~\%) : $\mathrm{PES} = -9{,}8$~\%.
 \end{itemize}
 À performances mesurées, la cogénération consomme donc plus de gaz que
 la production séparée. Pour atteindre une économie nulle avec notre
 rendement électrique, il aurait fallu un rendement thermique d'au moins
-51~\%. Ce résultat dépend du fonctionnement au point nominal, et il suppose
+49~\%. Ce résultat dépend du fonctionnement au point nominal, et il suppose
 que toute la chaleur produite est utilisée.
 
 La présentation commerciale du constructeur~\cite{aisin} annonce quant à elle une économie d'énergie primaire de 35 à 40~\%, soit bien plus que nos +14,7~\% calculés avec ses propres rendements. Cet écart vient des rendements de référence de la production séparée~: les schémas de la présentation correspondent à des références nettement plus basses, de l'ordre de 35~\% pour l'électricité (valeur implicite que nous en déduisons, qui inclut les pertes de distribution), alors que les valeurs harmonisées européennes que nous utilisons sont de 52,5~\% pour l'électricité. Notre calcul est donc plus prudent.
@@ -304,12 +300,12 @@ La présentation commerciale du constructeur~\cite{aisin} annonce quant à elle 
 
 Les écarts observés avec le constructeur doivent être lus à la lumière des faiblesses de notre campagne de mesure, qui limitent la portée des conclusions~:
 \begin{itemize}
-  \item \emph{le débit d'eau n'a pas été mesuré}~: la puissance thermique repose entièrement sur la valeur \emph{Heat power} calculée par la cogénération à partir de ses mesures internes, dont nous ne connaissons pas le calcul exact et que nous ne pouvons pas valider. Le rendement thermique (37,6~\%), et donc le rendement global, est la grandeur la moins fiable de l'essai~;
+  \item \emph{le débit d'eau n'a pas été mesuré}~: la puissance thermique repose entièrement sur la valeur \emph{Heat power} calculée par la cogénération à partir de ses mesures internes, dont nous ne connaissons pas le calcul exact et que nous ne pouvons pas valider. Le rendement thermique (40,5~\%), et donc le rendement global, est la grandeur la moins fiable de l'essai~;
   \item \emph{un seul essai de 115~minutes}, sans répétition~: l'installation est partie à froid (cuve à 15,7~°C) et la température de référence de 60~°C n'a été atteinte que tout à la fin, où la cogénération s'est arrêtée d'elle-même, certainement à cause de cette limite. L'essai n'a donc jamais comporté de régime établi à la température de référence. Nous ne pouvons donc pas comparer nos résultats au point de fonctionnement du constructeur, ni évaluer leur reproductibilité~;
   \item \emph{relevés manuels toutes les 5~minutes}~: les index des compteurs sont lus à la main, à des instants peu précis, sur un pas où l'énergie consommée est faible. Les valeurs instantanées sont inutilisables (section~\ref{sec:methode}) et seuls les bilans cumulés sont exploitables~;
   \item \emph{précision des sondes de température}~: les sondes à pince mesurent la paroi et ont une précision de $\pm 1{,}3$~K, du même ordre que les écarts de température aux radiateurs (2 à 5~K). Elles n'ont pas été comparées entre elles avant l'essai et les puissances dissipées par les radiateurs n'ont donc pas pu être calculées~;
   \item \emph{conditions de l'essai peu contrôlées}~: l'ouverture des radiateurs (65 et 75~min) a modifié le fonctionnement en cours d'essai et le volume de la cuve n'a pas été relevé, ce qui empêche un bilan de chaleur précis~;
-  \item \emph{hypothèses sur le gaz}~: le PCI (10,6\,kWh/Nm$^3$) est une valeur moyenne de la littérature et le volume n'est pas corrigé en pression et en température (section~\ref{sec:comparaison}). La puissance du gaz, dont dépendent tous les rendements, est donc connue à quelques pour cent près seulement~;
+  \item \emph{hypothèses sur le gaz}~: le PCI (10,36\,kWh/m$^3$(n)) est déduit d'un PCS national moyen et non de la valeur de Liège, et le facteur de correction du volume (0,951) repose sur une pression et une température supposées (section~\ref{sec:comparaison}). La puissance du gaz, dont dépendent tous les rendements, est donc connue à quelques pour cent près seulement~;
   \item \emph{analyseur de combustion}~: le CO$_2$ affiché est très probablement faux, car l'analyseur n'était pas réglé sur le gaz naturel (section~\ref{sec:fumees}). La mesure de CO dépend en outre de la position de la sonde dans le conduit, et les NO$_x$ et les hydrocarbures imbrûlés ne sont pas mesurés~;
   \item \emph{puissance électrique de l'acquisition inutilisable}~: elle reste figée à 6\,000~W (section~\ref{sec:comparaison}), et seul le compteur d'énergie a pu être utilisé.
 \end{itemize}

@@ -76,10 +76,10 @@ Les puissances s'en déduisent par différence entre deux relevés successifs~: 
 \subsection{Système d'acquisition de la cogénération}
 \label{subsec:acquisition}
 
-La cogénération dispose de son propre système d'acquisition, constitué d'un ordinateur sur lequel tourne le logiciel \emph{GEC Monitor} du constructeur~\cite{acq}. L'ordinateur est relié à la carte d'affichage de l'unité par une liaison RS232C, avec un câble croisé~\cite{acq}. Le logiciel permet de visualiser en temps réel les données de fonctionnement, de les représenter sous forme de graphiques et de les enregistrer à intervalle réglable (de 1~seconde à 10~minutes), puis de les convertir au format CSV~\cite{acq}. Pour notre essai, l'enregistrement a été réglé sur un pas de 1~seconde.
+La cogénération dispose de son propre système d'acquisition, constitué d'un ordinateur sur lequel tourne le logiciel \emph{GEC Monitor} du constructeur~\cite{acq}. L'ordinateur est relié à la carte d'affichage de l'unité par une liaison RS232C~\cite{acq}. Le logiciel permet de visualiser en temps réel les données de fonctionnement, de les représenter sous forme de graphiques et de les enregistrer à intervalle réglable (de 1~seconde à 10~minutes), puis de les convertir au format CSV~\cite{acq}. Pour notre essai, l'enregistrement a été réglé sur un pas de 1~seconde.
 
 Nous en avons extrait deux grandeurs, aux instants des relevés manuels, soit toutes les 5~minutes comme les autres mesures~:
 \begin{itemize}
-  \item la puissance thermique récupérée (\emph{Heat power}), exprimée en MJ/h~: divisée par 3,6, elle donne la puissance en kW. Cette valeur est calculée par la cogénération à partir de ses mesures internes et restituée par le logiciel d'acquisition~\cite{acq}, qui ne détaille pas ce calcul~: nous la considérons comme une donnée fournie par l'unité, que nous n'avons pas pu vérifier par une mesure indépendante~;
+  \item la puissance thermique récupérée (\emph{Heat power}), exprimée en MJ/h~: divisée par 3,6, elle donne la puissance en kW. Cette valeur provient de l'ordinateur d'acquisition de la machine~: elle est calculée par la cogénération à partir de ses mesures internes et affichée par le logiciel \emph{GEC Monitor}~\cite{acq}, qui ne détaille pas ce calcul~: nous la considérons comme une donnée fournie par l'unité, que nous n'avons pas pu vérifier par une mesure indépendante~;
   \item la puissance électrique de sortie (\emph{W out}), exprimée en W.
 \end{itemize}
